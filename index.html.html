@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Insurance Guide for Virtual Assistants</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .header .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .toc h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .toc-item:hover {
+            background: #eff6ff;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .toc-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .toc-text {
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .section-number {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            color: var(--text);
+        }
+
+        .section h3 {
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+            margin: 2rem 0 1rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .section h4 {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg);
+        }
+
+        tr:hover {
+            background: #eff6ff;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-card {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-card h4 {
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Key Concepts */
+        .key-concept {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .key-concept h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 1rem 0 1rem 1.5rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        /* Checklist */
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+        }
+
+        .checklist li::before {
+            content: '☐';
+            color: var(--primary);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Code blocks */
+        pre, code {
+            font-family: 'Fira Code', monospace;
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 6px;
+        }
+
+        code {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.9em;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        /* Scenarios */
+        .scenario {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #f59e0b;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .scenario h4 {
+            color: #92400e;
+            margin-top: 0;
+        }
+
+        .scenario-solution {
+            background: #ecfdf5;
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .scenario-solution h5 {
+            color: var(--success);
+            margin-top: 0;
+        }
+
+        /* Tips */
+        .tip {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 4px solid var(--success);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip::before {
+            content: '💡 ';
+        }
+
+        /* Warnings */
+        .warning {
+            background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+            border-left: 4px solid var(--danger);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .warning::before {
+            content: '⚠️ ';
+        }
+
+        /* Important */
+        .important {
+            background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .important::before {
+            content: '📌 ';
+        }
+
+        /* Glossary */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .glossary-item {
+            background: var(--bg);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .glossary-def {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.75rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header {
+                background: var(--primary) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .section {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            .toc {
+                display: none;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Anchor offset for fixed header */
+        .section[id] {
+            scroll-margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <h1>Healthcare Insurance Guide</h1>
+    <p class="subtitle">A Comprehensive Manual for Virtual Assistants</p>
+</header>
+
+<div class="container">
+
+<!-- Table of Contents -->
+<nav class="toc">
+    <h2>📑 Table of Contents</h2>
+    <div class="toc-grid">
+        <a href="#section1" class="toc-item">
+            <span class="toc-number">1</span>
+            <span class="toc-text">Insurance Fundamentals</span>
+        </a>
+        <a href="#section2" class="toc-item">
+            <span class="toc-number">2</span>
+            <span class="toc-text">Insurance Plan Types</span>
+        </a>
+        <a href="#section3" class="toc-item">
+            <span class="toc-number">3</span>
+            <span class="toc-text">Major US Insurance Companies</span>
+        </a>
+        <a href="#section4" class="toc-item">
+            <span class="toc-number">4</span>
+            <span class="toc-text">Vision Insurance</span>
+        </a>
+        <a href="#section5" class="toc-item">
+            <span class="toc-number">5</span>
+            <span class="toc-text">Dental Insurance</span>
+        </a>
+        <a href="#section6" class="toc-item">
+            <span class="toc-number">6</span>
+            <span class="toc-text">Essential VA Skills</span>
+        </a>
+        <a href="#section7" class="toc-item">
+            <span class="toc-number">7</span>
+            <span class="toc-text">Terminology Glossary</span>
+        </a>
+        <a href="#section8" class="toc-item">
+            <span class="toc-number">8</span>
+            <span class="toc-text">HIPAA for Insurance Work</span>
+        </a>
+        <a href="#section9" class="toc-item">
+            <span class="toc-number">9</span>
+            <span class="toc-text">Real Scenarios</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Section 1 -->
+<section class="section" id="section1">
+    <div class="section-header">
+        <div class="section-number">1</div>
+        <h2>Insurance Fundamentals</h2>
+    </div>
+    
+    <p>Understanding healthcare insurance starts with grasping the basic financial components and relationships involved.</p>
+
+    <h3>The Four Pillars of Patient Costs</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Term</th>
+                <th>Definition</th>
+                <th>Real Example</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Premium</strong></td>
+                <td>Monthly payment to maintain insurance coverage</td>
+                <td>$450/month deducted from paycheck</td>
+            </tr>
+            <tr>
+                <td><strong>Deductible</strong></td>
+                <td>Amount patient pays out-of-pocket before insurance kicks in</td>
+                <td>$2,000 family deductible means you pay first $2,000</td>
+            </tr>
+            <tr>
+                <td><strong>Copay</strong></td>
+                <td>Fixed amount paid for specific services</td>
+                <td>$25 for primary care visit, $50 for specialist</td>
+            </tr>
+            <tr>
+                <td><strong>Coinsurance</strong></td>
+                <td>Percentage of costs patient pays after deductible is met</td>
+                <td>20% coinsurance means insurance pays 80%, you pay 20%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h4>Premiums Explained</h4>
+    <ul>
+        <li><strong>What it is</strong>: The recurring payment (usually monthly) to keep your insurance active</li>
+        <li><strong>Who pays it</strong>: Typically shared between employer and employee</li>
+        <li><strong>Key point</strong>: You pay this even if you never see a doctor</li>
+        <li><strong>Example</strong>: If your premium is $600/month, that's $7,200 per year just to have coverage</li>
+    </ul>
+
+    <h4>Deductibles Explained</h4>
+    <ul>
+        <li><strong>What it is</strong>: The annual amount you must pay before insurance starts covering costs</li>
+        <li><strong>Individual vs Family</strong>: Individual deductibles apply to one person; family deductibles pool across all covered members</li>
+        <li><strong>Example Scenario</strong>: Your deductible is $1,500, you have a $3,000 surgery → You pay $1,500, insurance covers rest</li>
+    </ul>
+
+    <h4>Copays Explained</h4>
+    <p>A flat fee for specific services, regardless of the actual cost.</p>
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>🏥 Primary Care</h4>
+            <p>$15-$40</p>
+        </div>
+        <div class="info-card">
+            <h4>👨‍⚕️ Specialist</h4>
+            <p>$30-$60</p>
+        </div>
+        <div class="info-card">
+            <h4>🏥 Urgent Care</h4>
+            <p>$50-$75</p>
+        </div>
+        <div class="info-card">
+            <h4>🚨 Emergency Room</h4>
+            <p>$150-$500</p>
+        </div>
+    </div>
+
+    <h3>In-Network vs Out-of-Network</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Factor</th>
+                <th>In-Network</th>
+                <th>Out-of-Network</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Cost</strong></td>
+                <td>Lower (negotiated rates)</td>
+                <td>Higher (no negotiated rates)</td>
+            </tr>
+            <tr>
+                <td><strong>Deductible</strong></td>
+                <td>Separate, lower amount</td>
+                <td>Higher deductible or not covered</td>
+            </tr>
+            <tr>
+                <td><strong>Prior Auth</strong></td>
+                <td>May be required</td>
+                <td>Often required</td>
+            </tr>
+            <tr>
+                <td><strong>Payment</strong></td>
+                <td>Provider bills insurance directly</td>
+                <td>Patient may pay upfront</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="key-concept">
+        <h4>💡 Key Concept</h4>
+        <p>Insurance companies negotiate discounted rates with "in-network" providers. Going out-of-network means higher costs and potentially no coverage.</p>
+    </div>
+
+    <h3>The Three-Party Relationship</h3>
+    
+    <pre>
+        ┌─────────────────┐
+        │    PATIENT      │
+        │ (Subscriber)    │
+        └────────┬────────┘
+                 │
+       ┌─────────┴─────────┐
+       │                   │
+       ▼                   ▼
+┌──────────────┐   ┌──────────────┐
+│   PROVIDER   │◄──┤   INSURER    │
+│(Doctor/Hosp) │   │(Insurance Co)│
+└──────────────┘   └──────────────┘
+    </pre>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>👤 Patient Responsibilities</h4>
+            <ul>
+                <li>Pay premiums</li>
+                <li>Pay deductibles, copays, coinsurance</li>
+                <li>Obtain prior authorizations</li>
+                <li>Provide accurate insurance info</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>🏥 Provider Responsibilities</h4>
+            <ul>
+                <li>Deliver medical services</li>
+                <li>Submit claims to insurance</li>
+                <li>Collect patient portions</li>
+                <li>Obtain necessary authorizations</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>🏢 Insurer Responsibilities</h4>
+            <ul>
+                <li>Process claims</li>
+                <li>Pay contracted amounts</li>
+                <li>Provide coverage per policy</li>
+                <li>Send EOBs</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2 -->
+<section class="section" id="section2">
+    <div class="section-header">
+        <div class="section-number">2</div>
+        <h2>Insurance Plan Types</h2>
+    </div>
+
+    <h3>Commercial Insurance Plans</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Plan Type</th>
+                <th>Flexibility</th>
+                <th>Referrals</th>
+                <th>Out-of-Network</th>
+                <th>Best For</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>HMO</strong></td>
+                <td>Low</td>
+                <td>Required</td>
+                <td>Not covered</td>
+                <td>Lower costs, don't mind restrictions</td>
+            </tr>
+            <tr>
+                <td><strong>PPO</strong></td>
+                <td>High</td>
+                <td>Not needed</td>
+                <td>Covered (higher cost)</td>
+                <td>Want flexibility</td>
+            </tr>
+            <tr>
+                <td><strong>EPO</strong></td>
+                <td>Medium</td>
+                <td>Not needed</td>
+                <td>Not covered</td>
+                <td>Middle ground</td>
+            </tr>
+            <tr>
+                <td><strong>POS</strong></td>
+                <td>Medium</td>
+                <td>Required</td>
+                <td>Covered (higher cost)</td>
+                <td>Some flexibility with PCP oversight</td>
+            </tr>
+            <tr>
+                <td><strong>HDHP</strong></td>
+                <td>Varies</td>
+                <td>Varies</td>
+                <td>Varies</td>
+                <td>Healthy, want HSA tax benefits</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Medicare</h3>
+    <p>Medicare is federal health insurance primarily for people aged 65+ and certain younger people with disabilities.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Part</th>
+                <th>Coverage</th>
+                <th>Cost Structure</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Part A</strong></td>
+                <td>Hospital insurance</td>
+                <td>Usually premium-free; deductible applies</td>
+            </tr>
+            <tr>
+                <td><strong>Part B</strong></td>
+                <td>Medical insurance</td>
+                <td>Monthly premium; annual deductible; 20% coinsurance</td>
+            </tr>
+            <tr>
+                <td><strong>Part C</strong></td>
+                <td>Medicare Advantage</td>
+                <td>Varies by plan; offered by private insurers</td>
+            </tr>
+            <tr>
+                <td><strong>Part D</strong></td>
+                <td>Prescription drugs</td>
+                <td>Monthly premium; copays vary by tier</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Medicaid</h3>
+    <div class="key-concept">
+        <h4>What is Medicaid?</h4>
+        <p>Joint federal-state program providing health coverage for low-income individuals. Eligibility and benefits vary by state.</p>
+    </div>
+
+    <h4>Common State Medicaid Names:</h4>
+    <div class="info-grid">
+        <div class="info-card">
+            <strong>California</strong><br>Medi-Cal
+        </div>
+        <div class="info-card">
+            <strong>New York</strong><br>Medicaid (NY)
+        </div>
+        <div class="info-card">
+            <strong>Massachusetts</strong><br>MassHealth
+        </div>
+        <div class="info-card">
+            <strong>Texas/Florida</strong><br>Medicaid + CHIP
+        </div>
+    </div>
+</section>
+
+<!-- Section 3 -->
+<section class="section" id="section3">
+    <div class="section-header">
+        <div class="section-number">3</div>
+        <h2>Major US Insurance Companies</h2>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>🏢 UnitedHealthcare</h4>
+            <p><strong>Largest</strong> health insurer in the US. Extensive nationwide network. Subsidiary: Optum (pharmacy benefits).</p>
+        </div>
+        <div class="info-card">
+            <h4>💙 Anthem / BCBS</h4>
+            <p>Association of independent companies. <strong>Largest provider network</strong> in the US. Blue Card program for nationwide access.</p>
+        </div>
+        <div class="info-card">
+            <h4>❤️ Aetna (CVS Health)</h4>
+            <p>Acquired by CVS Health in 2018. Strong employer market. Integrated with CVS MinuteClinic services.</p>
+        </div>
+        <div class="info-card">
+            <h4>🌍 Cigna</h4>
+            <p>Strong international presence. Known for customer service. Often has specific prior auth requirements.</p>
+        </div>
+        <div class="info-card">
+            <h4>🟢 Humana</h4>
+            <p><strong>Medicare Advantage specialist</strong>. Heavy focus on senior market with robust wellness programs.</p>
+        </div>
+        <div class="info-card">
+            <h4>🔴 Kaiser Permanente</h4>
+            <p>Integrated delivery system (insurance + care). Must use Kaiser facilities. Available in 9 states + DC.</p>
+        </div>
+    </div>
+
+    <h3>Other Notable Insurers</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Focus Area</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Molina Healthcare</td>
+                <td>Medicaid, Medicare</td>
+            </tr>
+            <tr>
+                <td>Centene/Wellcare</td>
+                <td>Government programs specialist</td>
+            </tr>
+            <tr>
+                <td>Oscar Health</td>
+                <td>Tech-focused individual market</td>
+            </tr>
+            <tr>
+                <td>Highmark</td>
+                <td>PA, DE, WV regional</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Section 4 -->
+<section class="section" id="section4">
+    <div class="section-header">
+        <div class="section-number">4</div>
+        <h2>Vision Insurance</h2>
+    </div>
+
+    <h3>How Vision Insurance Differs from Medical Insurance</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Aspect</th>
+                <th>Vision Insurance</th>
+                <th>Medical Insurance</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Purpose</strong></td>
+                <td>Routine eye care, eyewear</td>
+                <td>Eye diseases, injuries, medical conditions</td>
+            </tr>
+            <tr>
+                <td><strong>Covered services</strong></td>
+                <td>Exams, glasses, contacts</td>
+                <td>Glaucoma, cataracts, diabetic retinopathy</td>
+            </tr>
+            <tr>
+                <td><strong>Provider types</strong></td>
+                <td>Optometrists (OD)</td>
+                <td>Ophthalmologists (MD)</td>
+            </tr>
+            <tr>
+                <td><strong>Frequency</strong></td>
+                <td>Annual benefits</td>
+                <td>As medically necessary</td>
+            </tr>
+            <tr>
+                <td><strong>Typical cost</strong></td>
+                <td>$15-$30/month</td>
+                <td>Part of medical premium</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="important">
+        <strong>Key Distinction:</strong> Vision insurance covers routine eye exams and corrective lenses. Medical insurance covers eye diseases, injuries, and medical eye conditions. Many optometrists bill both depending on the reason for the visit.
+    </div>
+
+    <h3>Major Vision Insurance Carriers</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Carrier</th>
+                <th>Position</th>
+                <th>Notable Features</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>VSP</strong></td>
+                <td>#1 in US</td>
+                <td>Largest network, online frame ordering</td>
+            </tr>
+            <tr>
+                <td><strong>EyeMed</strong></td>
+                <td>#2</td>
+                <td>Owned by Luxottica (LensCrafters)</td>
+            </tr>
+            <tr>
+                <td><strong>Davis Vision</strong></td>
+                <td>Major</td>
+                <td>Strong retail partnerships</td>
+            </tr>
+            <tr>
+                <td><strong>Spectera</strong></td>
+                <td>UHC vision</td>
+                <td>Integrated with UHC medical plans</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Frame Allowances Explained</h3>
+    <div class="key-concept">
+        <h4>What is a frame allowance?</h4>
+        <p>The amount insurance contributes toward frames. If frames cost more than the allowance, the patient pays the difference.</p>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>Basic Plans</h4>
+            <p>$100-$130 allowance</p>
+        </div>
+        <div class="info-card">
+            <h4>Premium Plans</h4>
+            <p>$150-$200+ allowance</p>
+        </div>
+    </div>
+
+    <h3>Common Lens Upgrades (Patient Pays)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Upgrade</th>
+                <th>What it is</th>
+                <th>Typical Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Progressive lenses</td>
+                <td>No-line multifocal</td>
+                <td>$100-$250</td>
+            </tr>
+            <tr>
+                <td>High-index lenses</td>
+                <td>Thinner, lighter</td>
+                <td>$50-$150</td>
+            </tr>
+            <tr>
+                <td>Anti-reflective coating</td>
+                <td>Reduces glare</td>
+                <td>$50-$120</td>
+            </tr>
+            <tr>
+                <td>Photochromic/Transitions</td>
+                <td>Light-adaptive</td>
+                <td>$80-$150</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Section 5 -->
+<section class="section" id="section5">
+    <div class="section-header">
+        <div class="section-number">5</div>
+        <h2>Dental Insurance</h2>
+    </div>
+
+    <h3>Service Categories</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                <th>Typical Services</th>
+                <th>Coverage Level</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Preventive</strong></td>
+                <td>Cleanings, exams, X-rays, fluoride</td>
+                <td>80%-100% covered</td>
+            </tr>
+            <tr>
+                <td><strong>Basic</strong></td>
+                <td>Fillings, extractions, root canals</td>
+                <td>50%-80% covered</td>
+            </tr>
+            <tr>
+                <td><strong>Major</strong></td>
+                <td>Crowns, bridges, dentures, implants</td>
+                <td>50%-70% covered</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Annual Maximums</h3>
+    <div class="key-concept">
+        <h4>What is an annual maximum?</h4>
+        <p>The total amount insurance will pay in a benefit year. After reaching this amount, the patient pays 100% of costs. Typical range: $1,000-$3,000 per person.</p>
+    </div>
+
+    <h3>Major Dental Insurance Carriers</h3>
+    <div class="glossary-grid">
+        <div class="glossary-item">
+            <div class="glossary-term">Delta Dental</div>
+            <div class="glossary-def">Largest dental insurer, state-specific plans</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">MetLife</div>
+            <div class="glossary-def">Strong employer group market</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Cigna Dental</div>
+            <div class="glossary-def">Integrated with medical plans</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Guardian</div>
+            <div class="glossary-def">Popular with small businesses</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">United Concordia</div>
+            <div class="glossary-def">Strong in military/CHIP</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Humana Dental</div>
+            <div class="glossary-def">Often bundled with medical</div>
+        </div>
+    </div>
+
+    <div class="tip">
+        <strong>Orthodontic Coverage:</strong> Usually has a lifetime maximum ($1,000-$3,000). Age restrictions may apply (often under 19 only). Adult orthodontics often not covered.
+    </div>
+</section>
+
+<!-- Section 6 -->
+<section class="section" id="section6">
+    <div class="section-header">
+        <div class="section-number">6</div>
+        <h2>Essential VA Skills</h2>
+    </div>
+
+    <h3>How to Verify Insurance Benefits (Step-by-Step)</h3>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <h4>1️⃣ Gather Patient Information</h4>
+            <ul>
+                <li>Full name (as on insurance card)</li>
+                <li>Date of birth</li>
+                <li>Insurance ID number</li>
+                <li>Group number</li>
+                <li>Provider NPI</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>2️⃣ Choose Verification Method</h4>
+            <ul>
+                <li>Online portals (most efficient)</li>
+                <li>Phone (member services)</li>
+                <li>Electronic eligibility</li>
+                <li>IVR systems</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>3️⃣ Verify Basic Eligibility</h4>
+            <ul>
+                <li>Currently enrolled?</li>
+                <li>Coverage active?</li>
+                <li>Effective date</li>
+                <li>Policy not terminated?</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h4>4️⃣ Verify Benefits</h4>
+            <ul>
+                <li>Deductible amount</li>
+                <li>Copay/coinsurance</li>
+                <li>Prior auth requirements</li>
+                <li>Network status</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>Common Denial Reasons</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Denial Reason</th>
+                <th>Explanation</th>
+                <th>How to Prevent/Fix</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Missing Information</strong></td>
+                <td>Claim incomplete</td>
+                <td>Double-check before submitting</td>
+            </tr>
+            <tr>
+                <td><strong>Member Not Eligible</strong></td>
+                <td>Coverage lapsed</td>
+                <td>Verify eligibility before service</td>
+            </tr>
+            <tr>
+                <td><strong>Service Not Covered</strong></td>
+                <td>Excluded from plan</td>
+                <td>Check benefits beforehand</td>
+            </tr>
+            <tr>
+                <td><strong>Prior Auth Required</strong></td>
+                <td>Authorization not obtained</td>
+                <td>Get prior auth before service</td>
+            </tr>
+            <tr>
+                <td><strong>Out-of-Network</strong></td>
+                <td>Provider not in network</td>
+                <td>Verify network status</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Section 7 -->
+<section class="section" id="section7">
+    <div class="section-header">
+        <div class="section-number">7</div>
+        <h2>Terminology Glossary</h2>
+    </div>
+
+    <h3>Key Insurance Terms</h3>
+    <div class="glossary-grid">
+        <div class="glossary-item">
+            <div class="glossary-term">Allowed Amount</div>
+            <div class="glossary-def">Maximum amount insurance will pay for a covered service</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Benefit Period</div>
+            <div class="glossary-def">Time during which benefits are calculated (usually calendar year)</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">CPT Code</div>
+            <div class="glossary-def">5-digit codes describing medical procedures</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">ICD-10</div>
+            <div class="glossary-def">Diagnosis codes used for billing</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">EOB</div>
+            <div class="glossary-def">Explanation of Benefits - statement of what was paid</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">Prior Authorization</div>
+            <div class="glossary-def">Approval required before certain services are covered</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">COB</div>
+            <div class="glossary-def">Coordination of Benefits - which insurance pays first</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">DME</div>
+            <div class="glossary-def">Durable Medical Equipment (wheelchairs, walkers, oxygen)</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">MOOP</div>
+            <div class="glossary-def">Maximum Out-of-Pocket - most patient pays in benefit period</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">PCP</div>
+            <div class="glossary-def">Primary Care Physician - main doctor coordinating care</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">HSA</div>
+            <div class="glossary-def">Health Savings Account - tax-advantaged medical savings</div>
+        </div>
+        <div class="glossary-item">
+            <div class="glossary-term">FSA</div>
+            <div class="glossary-def">Flexible Spending Account - pre-tax for medical expenses</div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 8 -->
+<section class="section" id="section8">
+    <div class="section-header">
+        <div class="section-number">8</div>
+        <h2>HIPAA for Insurance Work</h2>
+    </div>
+
+    <h3>PHI (Protected Health Information) Basics</h3>
+    <div class="key-concept">
+        <h4>What is PHI?</h4>
+        <p>Any information about health status, healthcare provision, or payment that can identify an individual.</p>
+    </div>
+
+    <div class="warning">
+        <strong>Examples of PHI to Protect:</strong> Patient names, dates (birth, admission), phone numbers, email addresses, SSNs, medical record numbers, account numbers, biometric identifiers, full-face photographs, and any unique identifying numbers.
+    </div>
+
+    <h3>What VAs Can/Cannot Discuss</h3>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>✅ CAN Discuss</th>
+                <th>❌ CANNOT Discuss</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>General benefit information (no patient identification)</td>
+                <td>Patient information with unauthorized persons</td>
+            </tr>
+            <tr>
+                <td>Coverage when patient initiates contact & verifies identity</td>
+                <td>Leave voicemails with PHI unless authorized</td>
+            </tr>
+            <tr>
+                <td>Claim status with proper authorization</td>
+                <td>Send PHI via unencrypted email</td>
+            </tr>
+            <tr>
+                <td>Eligibility with proper identifiers</td>
+                <td>Discuss patient cases in public areas</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Security Best Practices for VAs</h3>
+    <div class="checklist">
+        <li><strong>Password Security:</strong> Use strong, unique passwords. Enable two-factor authentication. Never share passwords.</li>
+        <li><strong>Device Security:</strong> Use work devices. Keep personal and work separate. Use encryption.</li>
+        <li><strong>Communication:</strong> Use secure messaging. Encrypt emails with PHI. Verify recipient.</li>
+        <li><strong>Remote Work:</strong> Use secure Wi-Fi (not public). Position screen away from others. Store physical documents securely.</li>
+    </div>
+</section>
+
+<!-- Section 9 -->
+<section class="section" id="section9">
+    <div class="section-header">
+        <div class="section-number">9</div>
+        <h2>Real Scenarios</h2>
+    </div>
+
+    <div class="scenario">
+        <h4>🔍 Scenario 1: The Medicare Confusion</h4>
+        <p><strong>Situation:</strong> Patient says they have "Medicare" but you're not sure if it's Original Medicare or Medicare Advantage.</p>
+        <p><strong>Problem:</strong> Coverage and authorization requirements differ significantly between Original Medicare and Medicare Advantage.</p>
+        
+        <div class="scenario-solution">
+            <h5>💡 Solution:</h5>
+            <ol>
+                <li>Ask for Medicare card (red, white, blue = Original Medicare)</li>
+                <li>Check for another insurance card (Medicare Advantage = private insurer name)</li>
+                <li>Ask: "Do you go to any doctor who accepts Medicare, or do you have a specific network?"</li>
+            </ol>
+            <p><strong>Key Takeaway:</strong> Always clarify which Medicare program - it affects everything.</p>
+        </div>
+    </div>
+
+    <div class="scenario">
+        <h4>🔍 Scenario 2: The Vision vs Medical Dilemma</h4>
+        <p><strong>Situation:</strong> Patient calls for eye exam with both vision and medical insurance. They mention eye pain and blurry vision.</p>
+        
+        <div class="scenario-solution">
+            <h5>💡 Solution:</h5>
+            <ol>
+                <li>Ask about symptoms: "Is this routine or are you having problems?"</li>
+                <li>If pain/vision changes → likely <strong>medical insurance</strong></li>
+                <li>If routine check → <strong>vision insurance</strong></li>
+                <li>Let provider determine final billing based on findings</li>
+            </ol>
+            <p><strong>Key Takeaway:</strong> Document the patient's reason for visit. Provider makes final determination.</p>
+        </div>
+    </div>
+
+    <div class="scenario">
+        <h4>🔍 Scenario 3: The Prior Authorization Maze</h4>
+        <p><strong>Situation:</strong> Patient needs knee MRI "stat." Insurance requires prior authorization.</p>
+        
+        <div class="scenario-solution">
+            <h5>💡 Solution:</h5>
+            <ol>
+                <li>Submit request immediately via online portal (fastest)</li>
+                <li>Inform patient "stat" is medical urgency, not insurance processing</li>
+                <li>Timeline: urgent 24-72 hours, routine 5-14 days</li>
+                <li>Consider peer-to-peer review if truly urgent</li>
+            </ol>
+            <p><strong>Key Takeaway:</strong> Start prior auth early. Set realistic expectations.</p>
+        </div>
+    </div>
+
+    <div class="scenario">
+        <h4>🔍 Scenario 4: The Dual Coverage Confusion</h4>
+        <p><strong>Situation:</strong> Patient has insurance through their job and spouse's plan. Unsure which to use.</p>
+        
+        <div class="scenario-solution">
+            <h5>💡 Solution - Coordination of Benefits:</h5>
+            <ul>
+                <li>Patient's employer plan = <strong>Primary</strong></li>
+                <li>Spouse's employer plan = <strong>Secondary</strong></li>
+                <li>For children: Birthday rule (parent with earlier birthday = primary)</li>
+                <li>Medicare + employer (20+ employees) = Employer primary</li>
+            </ul>
+            <p><strong>Key Takeaway:</strong> Always ask about other insurance. Failing to bill correctly causes denials.</p>
+        </div>
+    </div>
+
+    <div class="scenario">
+        <h4>🔍 Scenario 5: The Denied Claim Appeal</h4>
+        <p><strong>Situation:</strong> Shoulder surgery denied as "not medically necessary." Patient is upset.</p>
+        
+        <div class="scenario-solution">
+            <h5>💡 Solution:</h5>
+            <ol>
+                <li>Review EOB for specific denial reason</li>
+                <li>Gather documentation: doctor's notes, conservative treatment attempted, imaging results</li>
+                <li>File formal appeal within deadline (usually 180 days)</li>
+                <li>Include letter of medical necessity from physician</li>
+                <li>Consider peer-to-peer review</li>
+            </ol>
+            <p><strong>Key Takeaway:</strong> Denials aren't final. With proper documentation, many can be overturned.</p>
+        </div>
+    </div>
+
+    <h3>Quick Reference Checklist</h3>
+    <div class="checklist">
+        <li>Verify current insurance information</li>
+        <li>Check eligibility status</li>
+        <li>Confirm network status</li>
+        <li>Verify prior auth requirements</li>
+        <li>Check deductible status</li>
+        <li>Document everything</li>
+    </div>
+</section>
+
+</div>
+
+<footer class="footer">
+    <p>This guide was created for educational purposes. Insurance policies and regulations change frequently.</p>
+    <p>Always verify current information with specific insurance carriers and consult with supervisors for complex cases.</p>
+    <p><strong>Last Updated:</strong> March 2025</p>
+</footer>
+
+</body>
+</html>
